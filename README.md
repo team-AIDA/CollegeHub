@@ -1,4 +1,6 @@
-# CollegeHub 2.1
+# CollegeHub · хакатон
+
+[Актуальное ТЗ](docs/architecture/HACKATHON_MVP.md) · [ER-схема](docs/architecture/ER_SCHEMA.md) · [План до 18 января](docs/planning/HACKATHON_PLAN.md)
 
 Студент выбирает профессию, видит недостающие навыки, находит проект и подтверждает личный вклад в цифровом паспорте.
 
@@ -53,22 +55,25 @@ npm run dev
 **Перед первой задачей** прочитайте [соглашение по фронтенду, бэкенду и Git](docs/planning/TEAM_WORKFLOW.md). В нём есть порядок запуска общей основы и пример одной функции от кнопки до базы данных.
 
 1. Откройте [памятку команды](docs/learning/CollegeHub_Team_Guide.md). На примере одного студента она объясняет, как связаны четыре модуля.
-2. Найдите свою задачу в [кратком плане по неделям](docs/planning/Более%20понятный%20план%20для%20вас.md). Владельцы данных и зависимости описаны в [плане команды](docs/planning/TEAM_PLAN_4_WEEKS.md).
-3. Проверьте [текущий статус](PROJECT_CONTEXT.md) и открытые вопросы в §7 [ER-схемы](docs/architecture/ER_SCHEMA.md). Перед миграциями нужно согласовать эти решения.
+2. Найдите свою задачу в [плане команды](docs/planning/HACKATHON_PLAN.md).
+3. Проверьте [текущий статус](PROJECT_CONTEXT.md) и открытые вопросы в §7 [ER-схемы](docs/architecture/ER_SCHEMA.md).
 
 ## Кто за что отвечает
 
+Нажмите на имя, чтобы открыть личный план с задачами и проверками.
+
 | Участник | Зона работы | Где смотреть |
 |---|---|---|
-| Ильгиз · A | SkillMap, профиль, цели и самооценка | [Модель компетенций](docs/architecture/competency_model.md) |
-| Алина · B | ProjectHub, позиции, заявки, согласие и состав | [ТЗ §6](docs/architecture/CollegeHub_TZ_v2.md) и [ER §3](docs/architecture/ER_SCHEMA.md) |
-| Антон · C | TeamMatch, сопровождение, отчётность и интеграция | [Алгоритм подбора](docs/architecture/matching_algorithm.md) |
-| Даша · D | Личные вклады, доказательства, уровни и паспорт | [ТЗ §8–9](docs/architecture/CollegeHub_TZ_v2.md) и [ER §5](docs/architecture/ER_SCHEMA.md) |
+| [Ильгиз · A](docs/planning/A_SKILLMAP.md) | SkillMap, профиль, цель и самооценка | [Модель компетенций](docs/architecture/competency_model.md) |
+| [Алина · B](docs/planning/B_PROJECTHUB.md) | ProjectHub, позиции, заявки, согласие и состав | [ТЗ §4](docs/architecture/HACKATHON_MVP.md) и [ER §3](docs/architecture/ER_SCHEMA.md) |
+| [Антон · C](docs/planning/C_TEAMMATCH.md) | TeamMatch, допуск и интеграция | [Алгоритм подбора](docs/architecture/matching_algorithm.md) |
+| [Даша · D](docs/planning/D_PASSPORT.md) | Личные вклады, доказательства, уровни и паспорт | [ТЗ §6](docs/architecture/HACKATHON_MVP.md) и [ER §5](docs/architecture/ER_SCHEMA.md) |
 
 ## Общие материалы
 
 - [Концепция продукта](docs/architecture/product_vision.md) объясняет проблему и сценарий демонстрации.
-- [ТЗ 2.1](docs/architecture/CollegeHub_TZ_v2.md) содержит требования и критерии приёмки в §16.
+- [ТЗ хакатона](docs/architecture/HACKATHON_MVP.md) содержит критерии приёмки в §7.
+- [Архив 2.1](docs/archive/2.1/README.md) хранит прежние требования, расчёты и планы.
 - [Как читать ER-схему](docs/learning/ER_GUIDE.md) объясняет ключи и связи на примере.
 - [API](docs/api/README.md) показывает, где искать текущие договорённости.
 - [Журнал разработки](docs/development/DEVELOPMENT_LOG.md) хранит историю решений.
