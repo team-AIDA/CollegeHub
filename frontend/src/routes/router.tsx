@@ -1,4 +1,9 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
+import { AppShell } from '@/layouts/AppShell'
+import { SessionGate } from '@/features/auth/SessionGate'
+import { LoginPage } from '@/features/auth/LoginPage'
+import { CollegePicker } from '@/features/colleges/CollegePicker'
+import { Overview } from '@/features/system/WorkspacePages'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { HealthPage } from '@/features/system/HealthPage'
 import skills from './modules/skills'
@@ -8,10 +13,24 @@ import portfolio from './modules/portfolio'
 
 export const router = createBrowserRouter([{
   path: '/',
-  Component: DashboardLayout,
+  Component: AppShell,
   children: [
-    { index: true, Component: HealthPage },
-    ...skills, ...projects, ...matching, ...portfolio,
-    { path: '*', element: <a href="/">Страница не найдена. Вернуться к проверке</a> },
+    { path: 'health', Component: HealthPage },
+    {
+      Component: SessionGate,
+      children: [
+        { path: 'login', Component: LoginPage },
+        { index: true, Component: CollegePicker },
+        {
+          path: 'colleges/:collegeId',
+          Component: DashboardLayout,
+          children: [
+            { index: true, Component: Overview },
+            ...skills, ...projects, ...matching, ...portfolio,
+          ],
+        },
+      ],
+    },
+    { path: '*', element: <Navigate to="/" replace /> },
   ],
 }])
