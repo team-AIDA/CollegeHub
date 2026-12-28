@@ -1,6 +1,6 @@
 # CollegeHub · ER-схема хакатона
 
-Проект от 24.12.2026 для [сокращённого ТЗ](HACKATHON_MVP.md). Это план миграций. В репозитории есть стандартная users, предметные таблицы ещё не созданы. [Предыдущая схема](../archive/2.1/architecture/ER_SCHEMA.md) сохранена для сравнения.
+Схема для [сокращённого ТЗ](HACKATHON_MVP.md). Раздел 1 реализован в [миграции C02](../../backend/database/migrations/2026_12_27_000001_create_college_access_tables.php). Остальные предметные таблицы пока запланированы. [Предыдущая схема](../archive/2.1/architecture/ER_SCHEMA.md) сохранена для сравнения.
 
 ## 1. Доступ и аудит · общая основа
 
@@ -10,11 +10,13 @@ PostgreSQL. Везде PK id bigint, ссылки того же типа, дат
 
 | Таблица | Поля и связи |
 |---|---|
-| users · глобальная | Существующая Laravel users с name, email U, password. Добавить status active/blocked |
+| users · глобальная | Существующая Laravel users с name, email U, password и status active/blocked |
 | colleges · глобальная | code U, name, status active/blocked |
 | college_memberships | user_id → users, status active/blocked, U(user_id) внутри колледжа |
 | college_membership_roles | membership_id → college_memberships, role student/teacher, U(membership_id,role) |
 | domain_audit_logs | actor_membership_id, action, entity_type, entity_id, occurred_at, safe_summary jsonb. Только добавление, объект события указан типом и ID |
+
+В C02 статус по умолчанию — active, в том числе у существующих пользователей. Триггер PostgreSQL запрещает UPDATE, DELETE и TRUNCATE журнала. FK проверяет колледж автора события. Связь с объектом по entity_type и entity_id проверяет код, который пишет событие.
 
 Все окончания _membership_id ведут к college_memberships, profile_id к student_profiles, skill_id к skills. Роли проверяются по членству. Целостность FK дополняет серверные Policies. Сеанс определяет пользователя, маршрут задаёт проверяемый колледж.
 

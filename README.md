@@ -4,7 +4,7 @@
 
 Студент выбирает профессию, видит недостающие навыки, находит проект и подтверждает личный вклад в цифровом паспорте.
 
-**Готова стартовая среда.** На главной странице проверяются React, Laravel API и PostgreSQL. Вход, членства, роли и предметные модули ещё предстоит реализовать.
+**Готова стартовая среда.** На главной странице проверяются React, Laravel API и PostgreSQL. Для колледжей, членств, ролей и журнала есть [миграция и тестовые данные C02](docs/learning/C02_MEMBERSHIPS.md). Вход и проверка доступа в HTTP-запросах запланированы в C03.
 
 ## Первый запуск после клонирования
 
@@ -25,7 +25,7 @@ if (!(Test-Path .env)) {
 }
 ```
 
-В backend/.env укажите DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME и DB_PASSWORD. Пароль с пробелами или # заключите в двойные кавычки. Локальный .env не коммитим. Если файл уже существовал, сохраните его ключ. Для диагностики достаточно SELECT 1, миграции не нужны. В проекте пока только стандартные миграции Laravel.
+В backend/.env укажите DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME и DB_PASSWORD. Пароль с пробелами или # заключите в двойные кавычки. Локальный .env не коммитим. Если файл уже существовал, сохраните его ключ. Для диагностики достаточно SELECT 1, миграции не нужны.
 
 ```powershell
 php artisan serve --host=127.0.0.1 --port=8000
@@ -47,7 +47,7 @@ npm run dev
 
 ### Проверки перед PR
 
-В frontend выполните npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. Тесты API имитируют ответы драйвера. Подключение к настоящему PostgreSQL проверяйте отдельно на странице запуска. [Как устроена проверка](docs/learning/STARTUP.md).
+В frontend выполните npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. [Проверка здоровья](docs/learning/STARTUP.md) имитирует ответы драйвера в тестах. Для [интеграционных тестов C02](docs/learning/C02_MEMBERSHIPS.md) нужна отдельная PostgreSQL. Без backend/.env.testing эти тесты пропускаются.
 
 
 ## С чего начать
