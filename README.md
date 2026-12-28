@@ -4,7 +4,7 @@
 
 Студент выбирает профессию, видит недостающие навыки, находит проект и подтверждает личный вклад в цифровом паспорте.
 
-**Готова стартовая среда.** На главной странице проверяются React, Laravel API и PostgreSQL. Для колледжей, членств, ролей и журнала есть [миграция и тестовые данные C02](docs/learning/C02_MEMBERSHIPS.md). Вход и проверка доступа в HTTP-запросах запланированы в C03.
+**Готова стартовая среда.** На главной странице проверяются React, Laravel API и PostgreSQL. Для колледжей, членств, ролей и журнала есть [миграция и тестовые данные C02](docs/learning/C02_MEMBERSHIPS.md). В Laravel реализованы [вход, выход и проверка доступа к колледжу C03](docs/learning/C03_AUTH.md). Интерфейс входа появится в C04.
 
 ## Первый запуск после клонирования
 
@@ -47,7 +47,7 @@ npm run dev
 
 ### Проверки перед PR
 
-В frontend выполните npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. [Проверка здоровья](docs/learning/STARTUP.md) имитирует ответы драйвера в тестах. Для [интеграционных тестов C02](docs/learning/C02_MEMBERSHIPS.md) нужна отдельная PostgreSQL. Без backend/.env.testing эти тесты пропускаются.
+В frontend выполните npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. [Проверка здоровья](docs/learning/STARTUP.md) имитирует ответы драйвера в тестах. Для интеграционных тестов C02 и C03 нужна [отдельная PostgreSQL](docs/learning/C02_MEMBERSHIPS.md). Без backend/.env.testing эти тесты пропускаются.
 
 
 ## С чего начать

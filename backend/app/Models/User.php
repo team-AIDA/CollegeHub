@@ -23,6 +23,16 @@ class User extends Authenticatable
         return $this->hasMany(CollegeMembership::class);
     }
 
+    /** Общие условия для списка колледжей и доступа по прямому URL. */
+    public function availableMemberships(): HasMany
+    {
+        return $this->memberships()
+            ->where('status', 'active')
+            ->whereHas('college', fn ($query) => $query->where('status', 'active'))
+            ->has('roles')
+            ->with(['college', 'roles']);
+    }
+
     /**
      * Get the attributes that should be cast.
      *
