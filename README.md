@@ -1,8 +1,10 @@
-# CollegeHub 2.1
+# CollegeHub · хакатон
+
+[Актуальное ТЗ](docs/architecture/HACKATHON_MVP.md) · [ER-схема](docs/architecture/ER_SCHEMA.md) · [План до 18 января](docs/planning/HACKATHON_PLAN.md)
 
 Студент выбирает профессию, видит недостающие навыки, находит проект и подтверждает личный вклад в цифровом паспорте.
 
-**Готова стартовая среда.** На главной странице проверяются React, Laravel API и PostgreSQL. Вход, членства, роли и предметные модули ещё предстоит реализовать.
+**Готов общий кабинет.** Реализованы [членства и роли C02](docs/learning/C02_MEMBERSHIPS.md), [проверка доступа C03](docs/learning/C03_AUTH.md) и [интерфейс входа, выбора колледжа и навигации C04](docs/learning/C04_DASHBOARD.md). Страницы четырёх модулей пока показывают их назначение.
 
 ## Первый запуск после клонирования
 
@@ -23,7 +25,7 @@ if (!(Test-Path .env)) {
 }
 ```
 
-В backend/.env укажите DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME и DB_PASSWORD. Пароль с пробелами или # заключите в двойные кавычки. Локальный .env не коммитим. Если файл уже существовал, сохраните его ключ. Для диагностики достаточно SELECT 1, миграции не нужны. В проекте пока только стандартные миграции Laravel.
+В backend/.env укажите DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME и DB_PASSWORD. Пароль с пробелами или # заключите в двойные кавычки. Локальный .env не коммитим. Если файл уже существовал, сохраните его ключ. Для диагностики достаточно SELECT 1. Для входа подготовьте [локальную БД и аккаунт](docs/learning/C04_DASHBOARD.md).
 
 ```powershell
 php artisan serve --host=127.0.0.1 --port=8000
@@ -37,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Откройте [страницу проверки](http://127.0.0.1:5173/). Ожидаются три положительных статуса. Нажмите «Проверить ещё раз» после исправления ошибки. В следующий раз достаточно запустить PostgreSQL и обе команды запуска серверов. Остановка каждого сервера — Ctrl+C в его терминале.
+Откройте [кабинет](http://127.0.0.1:5173/) или [страницу проверки](http://127.0.0.1:5173/health). В диагностике ожидаются три положительных статуса. Нажмите «Проверить ещё раз» после исправления ошибки. В следующий раз достаточно запустить PostgreSQL и обе команды запуска серверов. Остановка каждого сервера — Ctrl+C в его терминале.
 
 - **Laravel не отвечает.** Проверьте [API напрямую](http://127.0.0.1:8000/api/health) и порт 8000. Vite пересылает /api и /sanctum на этот адрес.
 - **Нет подключения к PostgreSQL.** Проверьте запущенный сервер, порт и роль. В backend выполните php -m и найдите pdo_pgsql. После правок .env выполните php artisan config:clear и перезапустите Laravel.
@@ -45,7 +47,7 @@ npm run dev
 
 ### Проверки перед PR
 
-В frontend выполните npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. Тесты API имитируют ответы драйвера. Подключение к настоящему PostgreSQL проверяйте отдельно на странице запуска. [Как устроена проверка](docs/learning/STARTUP.md).
+В frontend выполните npm test, npm run lint и npm run build (включает TypeScript). В backend — composer validate и php artisan test. [Проверка здоровья](docs/learning/STARTUP.md) имитирует ответы драйвера в тестах. Для интеграционных тестов C02 и C03 нужна [отдельная PostgreSQL](docs/learning/C02_MEMBERSHIPS.md). Без backend/.env.testing эти тесты пропускаются.
 
 
 ## С чего начать
@@ -53,22 +55,25 @@ npm run dev
 **Перед первой задачей** прочитайте [соглашение по фронтенду, бэкенду и Git](docs/planning/TEAM_WORKFLOW.md). В нём есть порядок запуска общей основы и пример одной функции от кнопки до базы данных.
 
 1. Откройте [памятку команды](docs/learning/CollegeHub_Team_Guide.md). На примере одного студента она объясняет, как связаны четыре модуля.
-2. Найдите свою задачу в [кратком плане по неделям](docs/planning/Более%20понятный%20план%20для%20вас.md). Владельцы данных и зависимости описаны в [плане команды](docs/planning/TEAM_PLAN_4_WEEKS.md).
-3. Проверьте [текущий статус](PROJECT_CONTEXT.md) и открытые вопросы в §7 [ER-схемы](docs/architecture/ER_SCHEMA.md). Перед миграциями нужно согласовать эти решения.
+2. Найдите свою задачу в [плане команды](docs/planning/HACKATHON_PLAN.md).
+3. Проверьте [текущий статус](PROJECT_CONTEXT.md) и открытые вопросы в §7 [ER-схемы](docs/architecture/ER_SCHEMA.md).
 
 ## Кто за что отвечает
 
+Нажмите на имя, чтобы открыть личный план с задачами и проверками.
+
 | Участник | Зона работы | Где смотреть |
 |---|---|---|
-| Ильгиз · A | SkillMap, профиль, цели и самооценка | [Модель компетенций](docs/architecture/competency_model.md) |
-| Алина · B | ProjectHub, позиции, заявки, согласие и состав | [ТЗ §6](docs/architecture/CollegeHub_TZ_v2.md) и [ER §3](docs/architecture/ER_SCHEMA.md) |
-| Антон · C | TeamMatch, сопровождение, отчётность и интеграция | [Алгоритм подбора](docs/architecture/matching_algorithm.md) |
-| Даша · D | Личные вклады, доказательства, уровни и паспорт | [ТЗ §8–9](docs/architecture/CollegeHub_TZ_v2.md) и [ER §5](docs/architecture/ER_SCHEMA.md) |
+| [Ильгиз · A](docs/planning/A_SKILLMAP.md) | SkillMap, профиль, цель и самооценка | [Модель компетенций](docs/architecture/competency_model.md) |
+| [Алина · B](docs/planning/B_PROJECTHUB.md) | ProjectHub, позиции, заявки, согласие и состав | [ТЗ §4](docs/architecture/HACKATHON_MVP.md) и [ER §3](docs/architecture/ER_SCHEMA.md) |
+| [Антон · C](docs/planning/C_TEAMMATCH.md) | TeamMatch, допуск и интеграция | [Алгоритм подбора](docs/architecture/matching_algorithm.md) |
+| [Даша · D](docs/planning/D_PASSPORT.md) | Личные вклады, доказательства, уровни и паспорт | [ТЗ §6](docs/architecture/HACKATHON_MVP.md) и [ER §5](docs/architecture/ER_SCHEMA.md) |
 
 ## Общие материалы
 
 - [Концепция продукта](docs/architecture/product_vision.md) объясняет проблему и сценарий демонстрации.
-- [ТЗ 2.1](docs/architecture/CollegeHub_TZ_v2.md) содержит требования и критерии приёмки в §16.
+- [ТЗ хакатона](docs/architecture/HACKATHON_MVP.md) содержит критерии приёмки в §7.
+- [Архив 2.1](docs/archive/2.1/README.md) хранит прежние требования, расчёты и планы.
 - [Как читать ER-схему](docs/learning/ER_GUIDE.md) объясняет ключи и связи на примере.
 - [API](docs/api/README.md) показывает, где искать текущие договорённости.
 - [Журнал разработки](docs/development/DEVELOPMENT_LOG.md) хранит историю решений.
