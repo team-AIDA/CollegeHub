@@ -1,0 +1,22 @@
+* { box-sizing: border-box }
+body, dd { margin: 0 }
+body { font: 16px/1.5 system-ui, sans-serif }
+.shell { --bg:#f4f6fb; --card:white; --ink:#192644; --line:#d7deeb; --accent:#364ec2; --ok:#086949; --bad:#ae2735;
+  background:var(--bg); color:var(--ink); min-height:100vh; padding:0 6vw 3rem }
+.shell[data-theme=dark] { --bg:#101624; --card:#192339; --ink:#edf2ff; --line:#35415b; --accent:#aabaff; --ok:#70e1bb; --bad:#ff9ea9 }
+header,.status { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.2rem 0 }
+header,.status+.status { border-color:var(--line) }
+header { border-bottom:1px solid var(--line); font-size:1.25rem }
+main { max-width:42rem; margin:10vh auto 0 }
+h1 { margin:.25rem 0 1.6rem; font-size:clamp(1.7rem,5vw,2.7rem); line-height:1.2 }
+.eyebrow { font-size:.75rem; letter-spacing:.13em; font-weight:700; color:var(--accent) }
+dl { background:var(--card); padding:0 5%; border:1px solid var(--line); border-radius:1rem }
+.status+.status { border-top:1px solid var(--line) }
+dd { text-align:right; font-weight:600 }
+[data-state=ok] { color:var(--ok) }
+[data-state=error] { color:var(--bad) }
+button { font:inherit; font-size:.95rem; color:inherit; background:none; cursor:pointer; padding:.65rem 1rem; border:1px solid var(--line); border-radius:.6rem }
+.primary { background:var(--accent); color:var(--bg); border:none; font-weight:600 }
+button:hover { outline:2px solid var(--accent) }
+button:disabled { opacity:.65 }
+a { color:var(--accent) }
